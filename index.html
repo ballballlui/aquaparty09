@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AQUA BARK 海櫞 | Number Bomb (/aquaparty09)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC/SC + Cinzel + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#040D1A',
+            deepsea: '#07172E',
+            oceancard: '#0C2342',
+            gold: {
+              light: '#F7E7B4',
+              DEFAULT: '#D4AF37',
+              dark: '#9E7B1C',
+            }
+          },
+          fontFamily: {
+            serifDisplay: ['"Cinzel"', '"Noto Serif TC"', '"Noto Serif SC"', 'serif'],
+            sansBody: ['"Inter"', '"Noto Sans TC"', '"Noto Sans SC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 24px rgba(212, 175, 55, 0.28)',
+            'gold-strong': '0 0 36px rgba(212, 175, 55, 0.48)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #040D1A;
+      color: #F8FAFC;
+      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 深海藍星輝與水波紋質感（與 /aquaparty01 家族視覺一致） */
+    .aqua-bg-pattern {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(14, 58, 110, 0.35) 0%, transparent 60%),
+        linear-gradient(180deg, #040D1A 0%, #07172E 50%, #040D1A 100%);
+    }
+
+    /* 玻璃擬態金邊卡片 */
+    .glass-gold-card {
+      background: linear-gradient(145deg, rgba(14, 37, 68, 0.86), rgba(6, 19, 38, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 231, 180, 0.18);
+    }
+
+    /* 香檳金漸層按鈕 */
+    .btn-champagne {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B08922 100%);
+      color: #051124;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-champagne:active {
+      transform: scale(0.97);
+    }
+    .btn-champagne:disabled {
+      opacity: 0.45;
+      filter: grayscale(0.5);
+      cursor: not-allowed;
+    }
+
+    /* 畫面浮現動畫 */
+    .fade-slide-up {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 炸彈引爆全屏震動動畫 */
+    .screen-shake {
+      animation: screenShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      10%, 30%, 50%, 70%, 90% { transform: translate3d(-8px, 6px, 0) rotate(-0.8deg); }
+      20%, 40%, 60%, 80% { transform: translate3d(8px, -6px, 0) rotate(0.8deg); }
+    }
+
+    /* 衝擊波擴散環 */
+    .shockwave-ring {
+      animation: shockwaveExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shockwaveExpand {
+      0% { transform: scale(0.15); opacity: 1; border-width: 12px; }
+      100% { transform: scale(2.8); opacity: 0; border-width: 1px; }
+    }
+
+    /* 烈焰閃光背景 */
+    .explosion-flash {
+      animation: flashBang 0.8s ease-out forwards;
+    }
+    @keyframes flashBang {
+      0% { background-color: rgba(255, 240, 180, 0.95); }
+      25% { background-color: rgba(239, 68, 68, 0.75); }
+      100% { background-color: rgba(4, 13, 26, 0.92); }
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #040D1A; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 9999px; }
+  </style>
+</head>
+
+<body id="mainBody" class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
+
+  <!-- 背景裝飾水波紋 SVG -->
+  <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
+    <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="240" r="280" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6 6"/>
+      <circle cx="400" cy="240" r="380" stroke="#D4AF37" stroke-width="0.5"/>
+      <circle cx="400" cy="240" r="490" stroke="#D4AF37" stroke-width="0.4" stroke-dasharray="3 9"/>
+      <path d="M-50 920 Q 200 860 400 920 T 850 920" stroke="#D4AF37" stroke-width="0.7"/>
+      <path d="M-50 960 Q 200 900 400 960 T 850 960" stroke="#D4AF37" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <!-- 置頂導覽列：返回 www.aqua-bark.com + /aquaparty09 標識 + 說明按鈕 + 三語切換 + 音效開關 -->
+  <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5">
+      <!-- 返回官網按鈕 -->
+      <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 text-xs text-gold-light hover:text-gold transition px-2.5 py-1.5 rounded-full border border-gold/30 bg-deepsea/80 shrink-0">
+        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+        </svg>
+        <span data-i18n="backHome">官網</span>
+      </a>
+
+      <!-- 中央品牌與路徑標識 -->
+      <div class="flex flex-col items-center text-center">
+        <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.18em] text-gold font-bold">AQUA BARK 海櫞</span>
+        <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty09</span>
+      </div>
+
+      <!-- 右側：說明按鈕 + 繁/簡/英切換 + 靜音 -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="openGuideModal()"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-gold/45 bg-gold/15 text-gold-light hover:bg-gold/25 text-xs font-medium transition">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+          </svg>
+          <span data-i18n="guideBtn">說明</span>
+        </button>
+
+        <div class="flex rounded-full bg-deepsea border border-gold/30 p-0.5 text-[11px] font-medium">
+          <button onclick="setLanguage('tc')" id="lang-tc" class="px-1.5 py-1 rounded-full transition">繁</button>
+          <button onclick="setLanguage('sc')" id="lang-sc" class="px-1.5 py-1 rounded-full transition">简</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-1.5 py-1 rounded-full transition">EN</button>
+        </div>
+
+        <button onclick="toggleSound()" id="soundBtn" aria-label="Toggle Sound"
+                class="p-1.5 rounded-full border border-gold/30 bg-deepsea text-gold-light hover:text-gold">
+          <svg id="iconSoundOn" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+          <svg id="iconSoundOff" class="w-3.5 h-3.5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="relative z-10 flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col">
+
+    <!-- 標題徽章區 -->
+    <div class="text-center mb-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-gold-light text-xs tracking-widest mb-2">
+        <span>CARD 09</span>
+        <span>•</span>
+        <span>PSYCHOLOGICAL NUMBER BOMB</span>
+      </div>
+      <h1 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-light tracking-wide"
+          data-i18n="gameTitle">
+        數字炸彈・心理博弈版
+      </h1>
+      <p class="text-xs text-slate-300/80 mt-1" data-i18n="gameSubtitle">
+        隨機一人秘密埋彈，眾人報數收窄範圍，緊盯埋彈者微表情！
+      </p>
+    </div>
+
+    <!-- ==================== 畫面一：開局人數、範圍與名單設定 ==================== -->
+    <section id="setupScreen" class="space-y-4 fade-slide-up">
+
+      <!-- 步驟 1：選擇玩家人數 (3 - 15 人) 與自訂數字範圍 -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">1</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step1Title">選擇玩家人數與範圍</h2>
+          </div>
+          <span class="text-xs text-slate-400" data-i18n="playerRange">3 – 15 人</span>
+        </div>
+
+        <div class="flex items-center justify-center gap-5 py-1">
+          <button onclick="changePlayerCount(-1)"
+                  class="w-11 h-11 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+            −
+          </button>
+          <div class="text-center min-w-[88px]">
+            <span id="playerCountDisplay" class="font-serifDisplay text-4xl font-extrabold text-gold">4</span>
+            <span class="block text-[11px] text-slate-400 mt-0.5" data-i18n="playersUnit">位玩家</span>
+          </div>
+          <button onclick="changePlayerCount(1)"
+                  class="w-11 h-11 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+            +
+          </button>
+        </div>
+
+        <!-- 快捷人數按鈕 -->
+        <div class="grid grid-cols-5 gap-1.5">
+          <button onclick="setPlayerCount(3)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">3</button>
+          <button onclick="setPlayerCount(5)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">5</button>
+          <button onclick="setPlayerCount(7)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">7</button>
+          <button onclick="setPlayerCount(10)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">10</button>
+          <button onclick="setPlayerCount(15)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">15</button>
+        </div>
+
+        <!-- 可自行調節的數字範圍設定區 -->
+        <div class="rounded-xl bg-abyss/80 border border-gold/30 p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-slate-300 font-medium" data-i18n="customRangeLabel">本局數字範圍（可自行調節）：</span>
+            <button onclick="resetAutoRange()" class="text-[11px] text-gold hover:underline" data-i18n="resetAutoRangeBtn">
+              恢復預設
+            </button>
+          </div>
+          <div class="flex items-center justify-center gap-2.5">
+            <div class="flex-1">
+              <label class="block text-[10px] text-slate-400 text-center mb-1" data-i18n="minLabel">最小數字</label>
+              <input id="customMinInput" type="number" inputmode="numeric" value="1"
+                     oninput="onCustomRangeChange()"
+                     class="w-full text-center font-mono text-lg font-extrabold py-1.5 rounded-xl bg-deepsea border border-gold/45 text-gold-light focus:outline-none focus:border-gold" />
+            </div>
+            <span class="text-gold font-bold text-lg pt-4">～</span>
+            <div class="flex-1">
+              <label class="block text-[10px] text-slate-400 text-center mb-1" data-i18n="maxLabel">最大數字</label>
+              <input id="customMaxInput" type="number" inputmode="numeric" value="100"
+                     oninput="onCustomRangeChange()"
+                     class="w-full text-center font-mono text-lg font-extrabold py-1.5 rounded-xl bg-deepsea border border-gold/45 text-gold-light focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+          <p id="setupRangeError" class="hidden text-center text-xs text-rose-400 font-semibold"></p>
+        </div>
+      </div>
+
+      <!-- 步驟 2：玩家名單設定 -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">2</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step2Title">玩家名單</h2>
+          </div>
+          <button onclick="autoGenerateNames()"
+                  class="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-full border border-gold/50 bg-gold/15 text-gold-light hover:bg-gold/25 active:scale-95 transition">
+            <span data-i18n="autoGenBtn">自動生成編號</span>
+          </button>
+        </div>
+
+        <div id="playerInputsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+          <!-- 動態產生玩家輸入框 -->
+        </div>
+      </div>
+
+      <!-- 開始遊戲按鈕 -->
+      <button onclick="startBombGame()" class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
+        <span>💣</span>
+        <span data-i18n="startBtn">隨機抽人埋炸彈</span>
+      </button>
+    </section>
+
+    <!-- ==================== 畫面二：秘密埋設炸彈（僅限隨機抽中的埋彈者看） ==================== -->
+    <section id="plantBombScreen" class="hidden flex-1 flex flex-col justify-center space-y-4 fade-slide-up">
+      <div class="glass-gold-card rounded-3xl p-5 sm:p-6 text-center space-y-4 border-gold/60 shadow-gold-glow">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-bold tracking-wider">
+          <span>🤫</span>
+          <span data-i18n="secretPhaseBadge">秘密埋彈階段</span>
+        </div>
+
+        <div>
+          <p class="text-xs text-slate-300" data-i18n="bomberChosenLabel">本局隨機選出的「放炸彈玩家」是：</p>
+          <h2 id="bomberNameDisplay" class="font-serifDisplay text-3xl sm:text-4xl font-extrabold text-gold-light mt-1">
+            Player 01
+          </h2>
+        </div>
+
+        <div class="rounded-xl bg-abyss/85 border border-rose-400/35 p-3 text-xs text-rose-200/90 leading-relaxed" data-i18n="passToBomberHint">
+          ⚠️ 請將手機交給上述玩家！其餘玩家請暫時轉身或閉眼，切勿偷看螢幕！
+        </div>
+
+        <!-- 步驟 A：點擊解鎖埋彈介面（防傳機途中被其他人看到） -->
+        <div id="bomberUnlockBox" class="pt-2">
+          <button onclick="unlockBomberPad()" class="btn-champagne w-full py-4 rounded-2xl text-base tracking-wider flex items-center justify-center gap-2">
+            <span>🔐</span>
+            <span data-i18n="unlockBomberBtn">我是本人，開始設定炸彈</span>
+          </button>
+        </div>
+
+        <!-- 步驟 B：秘密選擇炸彈數字（僅顯示在輸入框內，確認後立即清屏隱藏） -->
+        <div id="bomberInputBox" class="hidden space-y-4 pt-1 fade-slide-up">
+          <div class="space-y-2">
+            <label id="plantRangeInstruction" class="block text-xs sm:text-sm text-gold-light font-semibold">
+              請秘密設定一個炸彈數字（2 – 99 之間）：
+            </label>
+            <div class="flex items-center justify-center gap-2">
+              <input id="secretBombInput" type="number" inputmode="numeric"
+                     class="w-40 text-center font-mono text-3xl font-extrabold py-3 rounded-2xl bg-abyss border-2 border-gold text-gold-light focus:outline-none"
+                     placeholder="?" />
+              <button onclick="randomSecretBomb()"
+                      class="px-3.5 py-3.5 rounded-2xl border border-gold/50 bg-deepsea text-gold-light text-xs font-bold hover:bg-gold/20 active:scale-95 transition">
+                🎲 <span data-i18n="randomBombBtn">隨機機選</span>
+              </button>
+            </div>
+            <p id="plantErrorMsg" class="hidden text-xs text-rose-400 font-semibold"></p>
+          </div>
+
+          <button onclick="confirmPlantBomb()"
+                  class="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-red-600 to-rose-600 text-white font-extrabold text-base tracking-wider shadow-[0_0_24px_rgba(244,63,94,0.45)] active:scale-95 transition">
+            💣 <span data-i18n="confirmBombBtn">確認埋下炸彈並隱藏數字</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button onclick="backToSetup()" class="text-xs text-slate-400 hover:text-gold underline underline-offset-4" data-i18n="backSetupBtn">
+          返回修改名單
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面三：公開猜數字與微表情博弈主畫面 ==================== -->
+    <section id="guessScreen" class="hidden flex-1 flex flex-col justify-between space-y-3.5 fade-slide-up">
+
+      <!-- 頂部狀態列：埋彈者提示 + 修改設定 -->
+      <div class="flex items-center justify-between gap-2 glass-gold-card rounded-xl px-3.5 py-2.5">
+        <div class="flex items-center gap-1.5 text-xs">
+          <span>🕵️</span>
+          <span class="text-slate-300" data-i18n="watchBomberLabel">留意埋彈者微表情：</span>
+          <strong id="publicBomberName" class="text-gold-light font-bold">Player 01</strong>
+        </div>
+        <button onclick="backToSetup()" class="text-xs text-gold-light/85 hover:text-gold underline underline-offset-4 shrink-0" data-i18n="changeSettingBtn">
+          重新設定
+        </button>
+      </div>
+
+      <!-- 當前安全範圍大螢幕 -->
+      <div class="glass-gold-card rounded-3xl p-5 text-center space-y-3 border-gold/55 shadow-gold-glow relative overflow-hidden">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-gold/85 block" data-i18n="currentRangeTitle">
+          CURRENT DANGER RANGE • 當前危險範圍
+        </span>
+
+        <!-- 超大數字區間顯示 -->
+        <div class="flex items-center justify-center gap-3 sm:gap-4 py-1">
+          <span id="minRangeNum" class="font-mono text-4xl sm:text-5xl font-extrabold text-white">1</span>
+          <span class="text-gold text-2xl sm:text-3xl font-bold">～</span>
+          <span id="maxRangeNum" class="font-mono text-4xl sm:text-5xl font-extrabold text-white">100</span>
+        </div>
+
+        <!-- 剩餘空間視覺縮窄進度條 -->
+        <div class="w-full h-2.5 bg-abyss rounded-full overflow-hidden border border-gold/20">
+          <div id="rangeShrinkBar" class="h-full bg-gradient-to-r from-emerald-400 via-gold to-rose-500 transition-all duration-300" style="width: 100%"></div>
+        </div>
+
+        <!-- 當前輪到哪位猜題玩家 -->
+        <div class="pt-1 flex items-center justify-center gap-2">
+          <span class="text-xs text-slate-300" data-i18n="currentGuesserLabel">輪到報數：</span>
+          <span id="currentGuesserBadge" class="px-3 py-1 rounded-full bg-gold/20 border border-gold/50 text-gold-light font-bold text-sm">
+            Player 02
+          </span>
+        </div>
+      </div>
+
+      <!-- 數字輸入與送出區（按鈕調整至輸入框正下方） -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col gap-3">
+          <input id="guessNumberInput" type="number" inputmode="numeric"
+                 onkeydown="if(event.key==='Enter') submitGuessNumber()"
+                 class="w-full text-center font-mono text-3xl font-extrabold py-3 rounded-xl bg-abyss/90 border-2 border-gold/60 text-white focus:outline-none focus:border-gold"
+                 placeholder="?" />
+          <button onclick="submitGuessNumber()" class="btn-champagne w-full py-3.5 rounded-xl text-base tracking-wider">
+            <span data-i18n="submitGuessBtn">確定報數</span>
+          </button>
+        </div>
+        <p id="guessErrorMsg" class="hidden text-center text-xs text-rose-400 font-semibold"></p>
+      </div>
+
+      <!-- 歷史報數紀錄牆（方便大家觀察範圍收窄與埋彈者表情變化） -->
+      <div class="glass-gold-card rounded-2xl p-3.5 space-y-2 flex-1 min-h-[110px] max-h-40 overflow-y-auto">
+        <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-gold/15 pb-1.5">
+          <span data-i18n="historyHeader">安全過關紀錄（留意埋彈者聽到邊個數字最緊張！）</span>
+          <span id="safeCountBadge" class="font-mono text-gold">0</span>
+        </div>
+        <div id="guessHistoryList" class="flex flex-wrap gap-1.5 pt-1">
+          <!-- 動態標籤 -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==================== 全屏爆炸特效覆蓋層（點中炸彈時引爆） ==================== -->
+  <div id="explosionOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden explosion-flash">
+    <!-- 擴散衝擊波圓環 -->
+    <div id="shockwaveEl" class="absolute w-64 h-64 rounded-full border-amber-300 pointer-events-none shockwave-ring"></div>
+
+    <!-- 爆炸粒子 Canvas -->
+    <canvas id="explosionCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- 爆炸結算卡片 -->
+    <div class="relative z-10 glass-gold-card rounded-3xl w-full max-w-md p-6 text-center space-y-4 border-2 border-rose-500 shadow-[0_0_50px_rgba(244,63,94,0.75)] fade-slide-up">
+      <div class="text-5xl sm:text-6xl animate-bounce">💥💣💥</div>
+
+      <div class="space-y-1">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-rose-500/30 border border-rose-400 text-rose-200 text-xs font-bold tracking-widest" data-i18n="boomTag">
+          DIRECT HIT • 踩中炸彈！
+        </span>
+        <h2 id="loserNameDisplay" class="font-serifDisplay text-3xl sm:text-4xl font-extrabold text-white pt-1">
+          Player 02
+        </h2>
+        <p class="text-sm text-rose-200 font-semibold" data-i18n="loserSubText">
+          正面引爆數字炸彈，本局落敗受罰！
+        </p>
+      </div>
+
+      <!-- 揭曉本局炸彈數字與埋彈者 -->
+      <div class="rounded-2xl bg-abyss/90 border border-gold/40 p-4 space-y-1">
+        <span class="text-xs text-slate-400 block" data-i18n="revealedBombLabel">本局秘密炸彈數字</span>
+        <span id="revealedBombNumber" class="font-mono text-4xl font-extrabold text-gold">42</span>
+        <p class="text-xs text-gold-light/80 pt-1">
+          <span data-i18n="plantedByLabel">埋彈玩家：</span>
+          <strong id="revealedBomberName">Player 01</strong>
+        </p>
+      </div>
+
+      <div class="space-y-2.5 pt-1">
+        <button onclick="playNextRoundSamePlayers()" class="btn-champagne w-full py-3.5 rounded-xl text-base tracking-wider">
+          <span data-i18n="nextRoundSameBtn">再來一局（重新隨機抽人埋彈）</span>
+        </button>
+        <button onclick="closeExplosionToSetup()" class="w-full py-2.5 rounded-xl border border-gold/35 bg-deepsea/80 text-xs text-gold-light hover:bg-gold/15 transition">
+          <span data-i18n="backToRosterBtn">修改人數 / 範圍 / 玩家名單</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 說明頁面 Modal ==================== -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-abyss/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-gold-card rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-5 border-gold/60 shadow-gold-strong fade-slide-up">
+      <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">💣</span>
+          <h2 class="font-serifDisplay text-lg sm:text-xl font-bold text-gold-light" data-i18n="guideModalTitle">
+            數字炸彈・玩法與規則說明
+          </h2>
+        </div>
+        <button onclick="closeGuideModal()"
+                class="w-8 h-8 rounded-full border border-gold/40 bg-deepsea text-gold-light hover:bg-gold/20 flex items-center justify-center font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRuleHeading">一、遊戲流程（適合 3–15 人）</h3>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guideRuleBody">
+          1. 開局可自行調節數字範圍（亦會隨人數自動推薦預設範圍）。<br>
+          2. 系統會從所有玩家中「隨機抽出 1 位玩家」擔任本局埋彈者。<br>
+          3. 埋彈者秘密輸入一個範圍內的數字作為炸彈，確認後系統會自動隱藏該數字，其他人完全不知道炸彈是多少。<br>
+          4. 其餘玩家輪流在目前範圍內報出一個數字，系統會根據報數不斷收窄安全範圍，最終點中炸彈數字即引爆受罰！
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guidePsyHeading">二、微表情心理博弈秘訣</h3>
+        <div class="p-3 rounded-xl bg-deepsea/85 border border-gold/30 text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guidePsyDesc">
+          因為炸彈是由現場其中一位玩家親手埋下的！大家在選擇數字或報數試探時，記得緊盯「埋彈者」的眼神閃躲、嘴角偷笑或突然緊張的微表情，從他的反應推斷炸彈到底藏在哪個區間！
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRangeHeading">三、人數預設對應數字範圍</h3>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+          <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+            <div class="font-bold text-gold-light" data-i18n="rTier1Title">3 – 5 人</div>
+            <div class="font-mono font-extrabold text-white mt-1">1 – 100</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+            <div class="font-bold text-gold-light" data-i18n="rTier2Title">6 – 9 人</div>
+            <div class="font-mono font-extrabold text-white mt-1">1 – 200</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+            <div class="font-bold text-gold-light" data-i18n="rTier3Title">10 – 15 人</div>
+            <div class="font-mono font-extrabold text-white mt-1">1 – 300</div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeGuideModal()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider" data-i18n="guideCloseBtn">
+        明白，開始埋彈博弈！
+      </button>
+    </div>
+  </div>
+
+  <!-- 頁尾品牌版權 -->
+  <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
+    <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
+  </footer>
+
+  <!-- ==================== 核心邏輯：自訂範圍、範圍收窄、微表情埋彈、爆炸視覺與音效 ==================== -->
+  <script>
+    // 1. 路徑顯示處理（統一顯示 /aquaparty09）
+    (function initRouteDisplay() {
+      const path = window.location.pathname;
+      const badge = document.getElementById('routeBadge');
+      badge.textContent = (path && path.includes('aquaparty09')) ? path : '/aquaparty09';
+    })();
+
+    // 2. 全域狀態
+    const state = {
+      lang: 'tc', // 'tc' | 'sc' | 'en'
+      soundEnabled: true,
+      playerCount: 4,
+      players: [],
+      bomberIndex: 0,
+      secretBomb: null,
+      customRangeEdited: false,
+      initialMin: 1,
+      initialMax: 100,
+      currentMin: 1,
+      currentMax: 100,
+      guesserOrder: [],
+      guesserPointer: 0,
+      safeHistory: []
+    };
+
+    // 3. 三語字典 (繁體 / 簡體 / English)
+    const i18n = {
+      tc: {
+        backHome: '官網',
+        guideBtn: '說明',
+        gameTitle: '數字炸彈・心理博弈版',
+        gameSubtitle: '隨機一人秘密埋彈，眾人報數收窄範圍，緊盯埋彈者微表情！',
+        step1Title: '選擇玩家人數與範圍',
+        playerRange: '3 – 15 人',
+        playersUnit: '位玩家',
+        customRangeLabel: '本局數字範圍（可自行調節）：',
+        resetAutoRangeBtn: '恢復預設',
+        minLabel: '最小數字',
+        maxLabel: '最大數字',
+        invalidSetupRange: '最大數字必須比最小數字至少大 2（例如 1 至 10 之間才有可選炸彈）！',
+        step2Title: '玩家名單',
+        autoGenBtn: '自動生成編號',
+        playerPlaceholder: '玩家',
+        startBtn: '隨機抽人埋炸彈',
+        secretPhaseBadge: '秘密埋彈階段',
+        bomberChosenLabel: '本局隨機選出的「放炸彈玩家」是：',
+        passToBomberHint: '⚠️ 請將手機交給上述玩家！其餘玩家請暫時轉身或閉眼，切勿偷看螢幕！',
+        unlockBomberBtn: '我是本人，開始設定炸彈',
+        plantInstruction: (min, max) => `請秘密設定一個炸彈數字（${min + 1} – ${max - 1} 之間）：`,
+        randomBombBtn: '隨機機選',
+        confirmBombBtn: '確認埋下炸彈並隱藏數字',
+        backSetupBtn: '返回修改名單與範圍',
+        invalidBombRange: (min, max) => `請輸入 ${min + 1} 至 ${max - 1} 之間的整數！`,
+        watchBomberLabel: '留意埋彈者微表情：',
+        changeSettingBtn: '重新設定',
+        currentRangeTitle: 'CURRENT DANGER RANGE • 當前危險範圍',
+        currentGuesserLabel: '輪到報數：',
+        submitGuessBtn: '確定報數',
+        invalidGuessRange: (min, max) => `請輸入大於 ${min} 且小於 ${max} 的整數（${min + 1} ～ ${max - 1}）！`,
+        historyHeader: '安全過關紀錄（留意埋彈者聽到邊個數字最緊張！）',
+        boomTag: 'DIRECT HIT • 踩中炸彈！',
+        loserSubText: '正面引爆數字炸彈，本局落敗受罰！',
+        revealedBombLabel: '本局秘密炸彈數字',
+        plantedByLabel: '埋彈玩家：',
+        nextRoundSameBtn: '再來一局（重新隨機抽人埋彈）',
+        backToRosterBtn: '修改人數 / 範圍 / 玩家名單',
+        guideModalTitle: '數字炸彈・玩法與規則說明',
+        guideRuleHeading: '一、遊戲流程（適合 3–15 人）',
+        guideRuleBody: '1. 開局可自行調節數字範圍（亦會隨人數自動推薦預設範圍）。\n2. 系統會從所有玩家中「隨機抽出 1 位玩家」擔任本局埋彈者。\n3. 埋彈者秘密輸入一個範圍內的數字作為炸彈，確認後系統會自動隱藏該數字，其他人完全不知道炸彈是多少。\n4. 其餘玩家輪流在目前範圍內報出一個數字，系統會根據報數不斷收窄安全範圍，最終點中炸彈數字即引爆受罰！',
+        guidePsyHeading: '二、微表情心理博弈秘訣',
+        guidePsyDesc: '因為炸彈是由現場其中一位玩家親手埋下的！大家在選擇數字或報數試探時，記得緊盯「埋彈者」的眼神閃躲、嘴角偷笑或突然緊張的微表情，從他的反應推斷炸彈到底藏在哪個區間！',
+        guideRangeHeading: '三、人數預設對應數字範圍',
+        rTier1Title: '3 – 5 人',
+        rTier2Title: '6 – 9 人',
+        rTier3Title: '10 – 15 人',
+        guideCloseBtn: '明白，開始埋彈博弈！'
+      },
+      sc: {
+        backHome: '官网',
+        guideBtn: '说明',
+        gameTitle: '数字炸弹・心理博弈版',
+        gameSubtitle: '随机一人秘密埋弹，众人报数收窄范围，紧盯埋弹者微表情！',
+        step1Title: '选择玩家人数与范围',
+        playerRange: '3 – 15 人',
+        playersUnit: '位玩家',
+        customRangeLabel: '本局数字范围（可自行调节）：',
+        resetAutoRangeBtn: '恢复默认',
+        minLabel: '最小数字',
+        maxLabel: '最大数字',
+        invalidSetupRange: '最大数字必须比最小数字至少大 2（例如 1 至 10 之间才有可选炸弹）！',
+        step2Title: '玩家名单',
+        autoGenBtn: '自动生成编号',
+        playerPlaceholder: '玩家',
+        startBtn: '随机抽人埋炸弹',
+        secretPhaseBadge: '秘密埋弹阶段',
+        bomberChosenLabel: '本局随机选出的“放炸弹玩家”是：',
+        passToBomberHint: '⚠️ 请将手机交给上述玩家！其余玩家请暂时转身或闭眼，切勿偷看屏幕！',
+        unlockBomberBtn: '我是本人，开始设定炸弹',
+        plantInstruction: (min, max) => `请秘密设定一个炸弹数字（${min + 1} – ${max - 1} 之间）：`,
+        randomBombBtn: '随机机选',
+        confirmBombBtn: '确认埋下炸弹并隐藏数字',
+        backSetupBtn: '返回修改名单与范围',
+        invalidBombRange: (min, max) => `请输入 ${min + 1} 至 ${max - 1} 之间的整数！`,
+        watchBomberLabel: '留意埋弹者微表情：',
+        changeSettingBtn: '重新设定',
+        currentRangeTitle: 'CURRENT DANGER RANGE • 当前危险范围',
+        currentGuesserLabel: '轮到报数：',
+        submitGuessBtn: '确定报数',
+        invalidGuessRange: (min, max) => `请输入大于 ${min} 且小于 ${max} 的整数（${min + 1} ～ ${max - 1}）！`,
+        historyHeader: '安全过关记录（留意埋弹者听到哪个数字最紧张！）',
+        boomTag: 'DIRECT HIT • 踩中炸弹！',
+        loserSubText: '正面引爆数字炸弹，本局落败受罚！',
+        revealedBombLabel: '本局秘密炸弹数字',
+        plantedByLabel: '埋弹玩家：',
+        nextRoundSameBtn: '再来一局（重新随机抽人埋弹）',
+        backToRosterBtn: '修改人数 / 范围 / 玩家名单',
+        guideModalTitle: '数字炸弹・玩法与规则说明',
+        guideRuleHeading: '一、游戏流程（适合 3–15 人）',
+        guideRuleBody: '1. 开局可自行调节数字范围（亦会随人数自动推荐默认范围）。\n2. 系统会从所有玩家中“随机抽出 1 位玩家”担任本局埋弹者。\n3. 埋弹者秘密输入一个范围内的数字作为炸弹，确认后系统会自动隐藏该数字，其他人完全不知道炸弹是多少。\n4. 其余玩家轮流在目前范围内报出一个数字，系统会根据报数不断收窄安全范围，最终点中炸弹数字即引爆受罚！',
+        guidePsyHeading: '二、微表情心理博弈秘诀',
+        guidePsyDesc: '因为炸弹是由现场其中一位玩家亲手埋下的！大家在选择数字或报数试探时，记得紧盯“埋弹者”的眼神闪躲、嘴角偷笑或突然紧张的微表情，从他的反应推断炸弹到底藏在哪个区间！',
+        guideRangeHeading: '三、人数默认对应数字范围',
+        rTier1Title: '3 – 5 人',
+        rTier2Title: '6 – 9 人',
+        rTier3Title: '10 – 15 人',
+        guideCloseBtn: '明白，开始埋弹博弈！'
+      },
+      en: {
+        backHome: 'Official Site',
+        guideBtn: 'Guide',
+        gameTitle: 'Number Bomb • Mind Games',
+        gameSubtitle: 'One random player plants the bomb—watch their micro-expressions as you narrow the range!',
+        step1Title: 'Players & Number Range',
+        playerRange: '3 – 15 Players',
+        playersUnit: 'Players',
+        customRangeLabel: 'Number Range (Customizable):',
+        resetAutoRangeBtn: 'Reset Default',
+        minLabel: 'Min Number',
+        maxLabel: 'Max Number',
+        invalidSetupRange: 'Max number must be at least 2 greater than Min number!',
+        step2Title: 'Player Roster',
+        autoGenBtn: 'Auto-Generate IDs',
+        playerPlaceholder: 'Player',
+        startBtn: 'Pick Random Bomber',
+        secretPhaseBadge: 'SECRET BOMB PLANTING',
+        bomberChosenLabel: 'Randomly selected Bomber for this round:',
+        passToBomberHint: '⚠️ Hand the phone to this player! Everyone else look away—no peeking!',
+        unlockBomberBtn: 'I’m Ready, Set Secret Bomb',
+        plantInstruction: (min, max) => `Secretly choose a bomb number between ${min + 1} and ${max - 1}:`,
+        randomBombBtn: 'Random Pick',
+        confirmBombBtn: 'Plant Bomb & Hide Number',
+        backSetupBtn: 'Edit Roster & Range',
+        invalidBombRange: (min, max) => `Enter a whole number between ${min + 1} and ${max - 1}!`,
+        watchBomberLabel: 'Watch Bomber’s Face:',
+        changeSettingBtn: 'Reset Game',
+        currentRangeTitle: 'CURRENT DANGER RANGE',
+        currentGuesserLabel: 'Current Turn:',
+        submitGuessBtn: 'Lock In Number',
+        invalidGuessRange: (min, max) => `Enter a number strictly between ${min} and ${max} (${min + 1} – ${max - 1})!`,
+        historyHeader: 'Safe Guesses (Watch when the bomber flinches!)',
+        boomTag: 'DIRECT HIT • BOOM!',
+        loserSubText: 'Detonated the Number Bomb and loses this round!',
+        revealedBombLabel: 'Secret Bomb Number',
+        plantedByLabel: 'Planted by:',
+        nextRoundSameBtn: 'Play Again (New Random Bomber)',
+        backToRosterBtn: 'Edit Players / Range',
+        guideModalTitle: 'Number Bomb • Rules & Strategy',
+        guideRuleHeading: '1. How to Play (3–15 Players)',
+        guideRuleBody: '1. Customize the number range before starting (or use the auto-suggested range).\n2. The system randomly picks 1 player to be the secret Bomber.\n3. The Bomber secretly enters a number within the range and hides it.\n4. All other players take turns guessing numbers, shrinking the safe range until someone hits the bomb!',
+        guidePsyHeading: '2. Micro-Expression Mind Games',
+        guidePsyDesc: 'Because someone at the table personally chose the bomb number, watch the Bomber’s eyes, nervous smirk, or sudden tension whenever a guess gets close!',
+        guideRangeHeading: '3. Default Range by Player Count',
+        rTier1Title: '3 – 5 Players',
+        rTier2Title: '6 – 9 Players',
+        rTier3Title: '10 – 15 Players',
+        guideCloseBtn: 'Got It, Let’s Play!'
+      }
+    };
+
+    // 4. Web Audio API 合成音效（按鍵音、安全過關音、震撼爆炸聲浪）
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type = 'sine', duration = 0.08, vol = 0.15) {
+      if (!state.soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSafeSound() {
+      playTone(540, 'sine', 0.07, 0.16);
+      setTimeout(() => playTone(720, 'triangle', 0.12, 0.18), 60);
+    }
+
+    function playRealisticExplosionSound() {
+      if (!state.soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        const bufferSize = audioCtx.sampleRate * 1.4;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.38));
+        }
+
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1100, now);
+        filter.frequency.exponentialRampToValueAtTime(90, now + 1.2);
+
+        const noiseGain = audioCtx.createGain();
+        noiseGain.gain.setValueAtTime(0.65, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+
+        whiteNoise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(audioCtx.destination);
+        whiteNoise.start(now);
+
+        const subOsc = audioCtx.createOscillator();
+        const subGain = audioCtx.createGain();
+        subOsc.type = 'sawtooth';
+        subOsc.frequency.setValueAtTime(140, now);
+        subOsc.frequency.exponentialRampToValueAtTime(28, now + 0.95);
+
+        subGain.gain.setValueAtTime(0.55, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+
+        subOsc.connect(subGain);
+        subGain.connect(audioCtx.destination);
+        subOsc.start(now);
+        subOsc.stop(now + 1.05);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
+      if (state.soundEnabled) playTone(660, 'sine', 0.08, 0.14);
+    }
+
+    // 5. 語言切換
+    function setLanguage(lang) {
+      state.lang = lang;
+      ['tc', 'sc', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.classList.add('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          if (key === 'guideRuleBody') {
+            el.innerHTML = dict[key].replace(/\n/g, '<br>');
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      renderPlayerInputs(true);
+      updatePlantInstructionText();
+    }
+
+    // 6. 說明視窗控制
+    function openGuideModal() {
+      playTone(640, 'sine', 0.07);
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+    function closeGuideModal() {
+      playTone(480, 'sine', 0.06);
+      document.getElementById('guideModal').classList.add('hidden');
+    }
+
+    // 7. 玩家人數 (3–15人) 與可自行調節範圍計算
+    function getAutoMaxByCount(count) {
+      if (count <= 5) return 100;
+      if (count <= 9) return 200;
+      return 300;
+    }
+
+    function onCustomRangeChange() {
+      state.customRangeEdited = true;
+      document.getElementById('setupRangeError').classList.add('hidden');
+    }
+
+    function resetAutoRange() {
+      playTone(580, 'sine', 0.06);
+      state.customRangeEdited = false;
+      document.getElementById('customMinInput').value = 1;
+      document.getElementById('customMaxInput').value = getAutoMaxByCount(state.playerCount);
+      document.getElementById('setupRangeError').classList.add('hidden');
+    }
+
+    function changePlayerCount(delta) {
+      setPlayerCount(state.playerCount + delta);
+    }
+
+    function setPlayerCount(num) {
+      const clamped = Math.max(3, Math.min(15, num));
+      state.playerCount = clamped;
+      document.getElementById('playerCountDisplay').textContent = clamped;
+      playTone(540, 'sine', 0.05, 0.12);
+
+      // 如果玩家未手動改過數字範圍，則跟隨人數自動更新預設範圍
+      if (!state.customRangeEdited) {
+        document.getElementById('customMinInput').value = 1;
+        document.getElementById('customMaxInput').value = getAutoMaxByCount(clamped);
+      }
+
+      document.querySelectorAll('.count-pill').forEach(pill => {
+        if (parseInt(pill.textContent) === clamped) {
+          pill.classList.add('border-gold', 'bg-gold/25', 'text-gold-light', 'font-bold');
+        } else {
+          pill.classList.remove('border-gold', 'bg-gold/25', 'text-gold-light', 'font-bold');
+        }
+      });
+
+      renderPlayerInputs(false);
+    }
+
+    function getDefaultPlayerName(index) {
+      const numStr = String(index + 1).padStart(2, '0');
+      return `${i18n[state.lang].playerPlaceholder} ${numStr}`;
+    }
+
+    function renderPlayerInputs(updateAutoOnly = false) {
+      const container = document.getElementById('playerInputsContainer');
+      const oldValues = Array.from(container.querySelectorAll('input')).map(inp => inp.value);
+      container.innerHTML = '';
+
+      for (let i = 0; i < state.playerCount; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'relative flex items-center';
+
+        const badge = document.createElement('span');
+        badge.className = 'absolute left-3 text-[11px] font-mono text-gold/75 pointer-events-none';
+        badge.textContent = `#${String(i + 1).padStart(2, '0')}`;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = 16;
+        input.className = 'w-full pl-10 pr-3 py-2 rounded-xl bg-abyss/80 border border-gold/30 text-sm text-white focus:outline-none focus:border-gold transition';
+
+        const prev = oldValues[i];
+        const isAuto = !prev || /^(玩家|Player)\s*\d{2}$/.test(prev.trim());
+        input.value = updateAutoOnly ? (isAuto ? getDefaultPlayerName(i) : prev) : (prev || getDefaultPlayerName(i));
+
+        wrap.appendChild(badge);
+        wrap.appendChild(input);
+        container.appendChild(wrap);
+      }
+    }
+
+    function autoGenerateNames() {
+      playTone(680, 'triangle', 0.07);
+      const inputs = document.querySelectorAll('#playerInputsContainer input');
+      inputs.forEach((inp, idx) => {
+        inp.value = getDefaultPlayerName(idx);
+      });
+    }
+
+    function syncPlayersFromInputs() {
+      const inputs = document.querySelectorAll('#playerInputsContainer input');
+      state.players = Array.from(inputs).map((inp, idx) => inp.value.trim() || getDefaultPlayerName(idx));
+    }
+
+    // 8. 開始新局：驗證自訂範圍並隨機抽出 1 名玩家埋炸彈
+    function startBombGame() {
+      const minVal = parseInt(document.getElementById('customMinInput').value, 10);
+      const maxVal = parseInt(document.getElementById('customMaxInput').value, 10);
+      const rangeErrEl = document.getElementById('setupRangeError');
+
+      if (isNaN(minVal) || isNaN(maxVal) || maxVal - minVal < 2) {
+        rangeErrEl.textContent = i18n[state.lang].invalidSetupRange;
+        rangeErrEl.classList.remove('hidden');
+        playTone(220, 'sawtooth', 0.14);
+        return;
+      }
+
+      rangeErrEl.classList.add('hidden');
+      state.initialMin = minVal;
+      state.initialMax = maxVal;
+
+      syncPlayersFromInputs();
+      if (state.players.length < 3) return;
+      initRoundWithRandomBomber();
+    }
+
+    function initRoundWithRandomBomber() {
+      playTone(660, 'triangle', 0.12);
+      state.currentMin = state.initialMin;
+      state.currentMax = state.initialMax;
+      state.secretBomb = null;
+      state.safeHistory = [];
+
+      // 隨機選出 1 位玩家放炸彈
+      state.bomberIndex = Math.floor(Math.random() * state.players.length);
+
+      // 建立其他猜題玩家輪流順序
+      state.guesserOrder = [];
+      for (let offset = 1; offset < state.players.length; offset++) {
+        state.guesserOrder.push((state.bomberIndex + offset) % state.players.length);
+      }
+      state.guesserPointer = 0;
+
+      // 切換至秘密埋彈畫面
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('guessScreen').classList.add('hidden');
+      document.getElementById('explosionOverlay').classList.add('hidden');
+      document.getElementById('plantBombScreen').classList.remove('hidden');
+
+      document.getElementById('bomberNameDisplay').textContent = state.players[state.bomberIndex];
+      document.getElementById('bomberUnlockBox').classList.remove('hidden');
+      document.getElementById('bomberInputBox').classList.add('hidden');
+      document.getElementById('secretBombInput').value = '';
+      document.getElementById('plantErrorMsg').classList.add('hidden');
+      updatePlantInstructionText();
+    }
+
+    function updatePlantInstructionText() {
+      const dict = i18n[state.lang];
+      const el = document.getElementById('plantRangeInstruction');
+      if (el) {
+        el.textContent = dict.plantInstruction(state.initialMin, state.initialMax);
+      }
+    }
+
+    function unlockBomberPad() {
+      playTone(720, 'sine', 0.08);
+      document.getElementById('bomberUnlockBox').classList.add('hidden');
+      document.getElementById('bomberInputBox').classList.remove('hidden');
+      document.getElementById('secretBombInput').focus();
+    }
+
+    function randomSecretBomb() {
+      playTone(620, 'triangle', 0.06);
+      const minAllowed = state.initialMin + 1;
+      const maxAllowed = state.initialMax - 1;
+      const randVal = Math.floor(Math.random() * (maxAllowed - minAllowed + 1)) + minAllowed;
+      document.getElementById('secretBombInput').value = randVal;
+      document.getElementById('plantErrorMsg').classList.add('hidden');
+    }
+
+    function confirmPlantBomb() {
+      const rawVal = parseInt(document.getElementById('secretBombInput').value, 10);
+      const minAllowed = state.initialMin + 1;
+      const maxAllowed = state.initialMax - 1;
+      const errEl = document.getElementById('plantErrorMsg');
+
+      if (isNaN(rawVal) || rawVal < minAllowed || rawVal > maxAllowed) {
+        errEl.textContent = i18n[state.lang].invalidBombRange(state.initialMin, state.initialMax);
+        errEl.classList.remove('hidden');
+        playTone(220, 'sawtooth', 0.15);
+        return;
+      }
+
+      // 儲存炸彈並立即清空輸入框隱藏數字
+      state.secretBomb = rawVal;
+      document.getElementById('secretBombInput').value = '';
+      errEl.classList.add('hidden');
+
+      playTone(840, 'sine', 0.12);
+
+      // 進入公開猜數字主畫面
+      document.getElementById('plantBombScreen').classList.add('hidden');
+      document.getElementById('guessScreen').classList.remove('hidden');
+
+      document.getElementById('publicBomberName').textContent = state.players[state.bomberIndex];
+      document.getElementById('guessHistoryList').innerHTML = '';
+      document.getElementById('safeCountBadge').textContent = '0';
+      document.getElementById('guessErrorMsg').classList.add('hidden');
+      document.getElementById('guessNumberInput').value = '';
+
+      updateGuessArenaUI();
+    }
+
+    function backToSetup() {
+      document.getElementById('plantBombScreen').classList.add('hidden');
+      document.getElementById('guessScreen').classList.add('hidden');
+      document.getElementById('explosionOverlay').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+    }
+
+    // 9. 更新猜數字範圍與輪流玩家顯示
+    function updateGuessArenaUI() {
+      document.getElementById('minRangeNum').textContent = state.currentMin;
+      document.getElementById('maxRangeNum').textContent = state.currentMax;
+
+      const totalSpan = state.initialMax - state.initialMin;
+      const currentSpan = state.currentMax - state.currentMin;
+      const pct = Math.max(4, Math.min(100, (currentSpan / totalSpan) * 100));
+      document.getElementById('rangeShrinkBar').style.width = `${pct}%`;
+
+      const currentPlayerIdx = state.guesserOrder[state.guesserPointer];
+      document.getElementById('currentGuesserBadge').textContent = state.players[currentPlayerIdx];
+    }
+
+    // 10. 玩家提交數字：收窄範圍或引爆炸彈
+    function submitGuessNumber() {
+      const inputEl = document.getElementById('guessNumberInput');
+      const errEl = document.getElementById('guessErrorMsg');
+      const guess = parseInt(inputEl.value, 10);
+
+      if (isNaN(guess) || guess <= state.currentMin || guess >= state.currentMax) {
+        errEl.textContent = i18n[state.lang].invalidGuessRange(state.currentMin, state.currentMax);
+        errEl.classList.remove('hidden');
+        playTone(220, 'sawtooth', 0.14);
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      inputEl.value = '';
+
+      const currentPlayerIdx = state.guesserOrder[state.guesserPointer];
+      const currentPlayerName = state.players[currentPlayerIdx];
+
+      // 檢查是否點中炸彈
+      if (guess === state.secretBomb) {
+        triggerBombDetonation(currentPlayerName);
+        return;
+      }
+
+      // 未中炸彈：收窄上下界範圍
+      if (guess < state.secretBomb) {
+        state.currentMin = guess;
+      } else {
+        state.currentMax = guess;
+      }
+
+      playSafeSound();
+      if (navigator.vibrate) navigator.vibrate(40);
+
+      state.safeHistory.push({ player: currentPlayerName, num: guess });
+      renderSafeHistory();
+
+      state.guesserPointer = (state.guesserPointer + 1) % state.guesserOrder.length;
+      updateGuessArenaUI();
+    }
+
+    function renderSafeHistory() {
+      const listEl = document.getElementById('guessHistoryList');
+      document.getElementById('safeCountBadge').textContent = String(state.safeHistory.length);
+      listEl.innerHTML = '';
+
+      state.safeHistory.slice().reverse().forEach(item => {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-deepsea border border-gold/25 text-xs text-slate-200';
+        chip.innerHTML = `<span class="text-gold-light/80">${item.player}:</span> <strong class="font-mono text-white">${item.num}</strong>`;
+        listEl.appendChild(chip);
+      });
+    }
+
+    // 11. 炸彈引爆畫面 + 粒子特效 + 震動 + 爆炸音效
+    function triggerBombDetonation(loserName) {
+      playRealisticExplosionSound();
+      if (navigator.vibrate) navigator.vibrate([300, 80, 350, 80, 450]);
+
+      const bodyEl = document.getElementById('mainBody');
+      bodyEl.classList.remove('screen-shake');
+      void bodyEl.offsetWidth;
+      bodyEl.classList.add('screen-shake');
+
+      document.getElementById('loserNameDisplay').textContent = loserName;
+      document.getElementById('revealedBombNumber').textContent = state.secretBomb;
+      document.getElementById('revealedBomberName').textContent = state.players[state.bomberIndex];
+
+      const overlay = document.getElementById('explosionOverlay');
+      overlay.classList.remove('hidden');
+
+      const shock = document.getElementById('shockwaveEl');
+      shock.classList.remove('shockwave-ring');
+      void shock.offsetWidth;
+      shock.classList.add('shockwave-ring');
+
+      launchExplosionParticles();
+    }
+
+    // Canvas 火花與碎片粒子動畫
+    function launchExplosionParticles() {
+      const canvas = document.getElementById('explosionCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const colors = ['#FFF3C4', '#FBBF24', '#F97316', '#EF4444', '#DC2626', '#D4AF37'];
+      const particles = [];
+
+      for (let i = 0; i < 95; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 14;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 2.5 + Math.random() * 5.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.02
+        });
+      }
+
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        particles.forEach(p => {
+          if (p.alpha <= 0) return;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.vx *= 0.97;
+          p.alpha -= p.decay;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        if (alive) requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function playNextRoundSamePlayers() {
+      initRoundWithRandomBomber();
+    }
+
+    function closeExplosionToSetup() {
+      backToSetup();
+    }
+
+    // 初始化頁面
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('tc');
+      setPlayerCount(4);
+    });
+  </script>
+</body>
+</html>
